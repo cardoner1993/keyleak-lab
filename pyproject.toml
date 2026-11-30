@@ -7,12 +7,18 @@ requires-python = ">=3.11"
 license = "MIT"
 dependencies = []
 
+[project.optional-dependencies]
+keybroker = ["agent-keybroker @ git+https://github.com/cardoner1993/agent-keybroker@v0.2.2"]
+
 [project.scripts]
 keyleak = "keyleak.cli:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/keyleak"]

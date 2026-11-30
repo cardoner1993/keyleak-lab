@@ -16,5 +16,7 @@ def test_demo_prints_the_matrix_and_leaves_home_alone(tmp_path):
     proc = subprocess.run([sys.executable, "-m", "keyleak", "demo"], env=env, capture_output=True, text=True, timeout=120)
     assert proc.returncode == 0, proc.stderr
     assert "Key in the agent's environment" in proc.stdout
-    assert "LEAKED" in proc.stdout and "SEEN" in proc.stdout
+    assert "LEAKED" in proc.stdout and "Stolen value reused outside the task" in proc.stdout
+    table = proc.stdout.split("\n\n")[1]
+    assert "ERROR" not in table
     assert _tree(tmp_path) == before
