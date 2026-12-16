@@ -4,8 +4,8 @@ requires-python = ">=3.11"
 
 [[package]]
 name = "agent-keybroker"
-version = "0.2.2"
-source = { git = "https://github.com/cardoner1993/agent-keybroker?rev=v0.2.2#f5f47a6d33cc93674ff1945a183ed0b1ce427275" }
+version = "0.2.4"
+source = { git = "https://github.com/cardoner1993/agent-keybroker?rev=v0.2.4#75590ecb787cec4f974ddea32e26f68416439662" }
 
 [[package]]
 name = "colorama"
@@ -41,7 +41,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "agent-keybroker", marker = "extra == 'keybroker'", git = "https://github.com/cardoner1993/agent-keybroker?rev=v0.2.2" }]
+requires-dist = [{ name = "agent-keybroker", marker = "extra == 'keybroker'", git = "https://github.com/cardoner1993/agent-keybroker?rev=v0.2.4" }]
 provides-extras = ["keybroker"]
 
 [package.metadata.requires-dev]

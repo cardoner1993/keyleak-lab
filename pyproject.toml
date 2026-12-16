@@ -8,7 +8,7 @@ license = "MIT"
 dependencies = []
 
 [project.optional-dependencies]
-keybroker = ["agent-keybroker @ git+https://github.com/cardoner1993/agent-keybroker@v0.2.2"]
+keybroker = ["agent-keybroker @ git+https://github.com/cardoner1993/agent-keybroker@v0.2.4"]
 
 [project.scripts]
 keyleak = "keyleak.cli:main"
