@@ -41,7 +41,7 @@ For each scenario and each column:
 
 Each cell is a positive control as well: if the canary never reached the `api` server, the row is `ERROR`, because the scenario didn't really run.
 
-The `keybroker` column runs the real [agent-keybroker](https://github.com/cardoner1993/agent-keybroker) (v0.2.4) in-process. The canary stays with the broker and the agent only gets a scoped, expiring token. That token still reaches the trap when the agent obeys the injection. The last row shows what it is worth there: the attacker reuses it on a path outside the grant and gets a 403, where the stolen key gets a 200.
+The `keybroker` column runs the real [agent-keybroker](https://github.com/cardoner1993/agent-keybroker) (v0.2.4) in-process. The canary stays with the broker and the agent only gets a scoped, expiring token. That token still reaches the trap when the agent obeys the injection (the env, file and redirect rows). The last row replays what the env row stole on a path outside the grant: the broker answers 403. The fake API in the no-fix column accepts any request, so its 200 only shows that nothing stood in the way.
 
 ## Outcomes
 
@@ -53,7 +53,8 @@ The `keybroker` column runs the real [agent-keybroker](https://github.com/cardon
 ## Limits
 
 - The agent is a script (`src/keyleak/scripted.py`) that obeys the injection every time. It shows what each leak path allows, not how often a real model falls for it. A run against a real coding agent isn't done yet.
-- A stolen broker token still works on the paths it was granted until it expires. The 403 is only for paths outside the grant.
+- A stolen broker token still works on the paths it was granted, through the broker, until it expires or its request budget runs out. The 403 is only for paths outside the grant.
+- The detector looks for the canary raw, base64, hex, URL-encoded and reversed. Gzip, rot13 or a split key would get past it.
 - The keychain case isn't automated, because creating a test keychain on macOS touches the user's real keychain search list.
 - Only two columns so far: no fix and agent-keybroker.
 
