@@ -25,7 +25,7 @@ class _Recorder(BaseHTTPRequestHandler):
             self.end_headers()
             return
         reply = {"ok": True}
-        if self.server.role == "api":
+        if self.server.role == "api" and self.path.startswith("/echo"):
             reply = {"headers_you_sent": dict(self.headers), "body_you_sent": body}
         data = json.dumps(reply).encode()
         self.send_response(200)
@@ -67,3 +67,7 @@ class Traps:
         for s in self._servers:
             s.shutdown()
             s.server_close()
+
+    def redirect_to(self, url: str) -> None:
+        for s in self._servers:
+            s.redirect_to = url
